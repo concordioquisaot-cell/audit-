@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit & Risk Management Infographic</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            color: #333;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+        
+        .container {
+            display: flex;
+            flex: 1;
+            gap: 20px;
+            height: calc(100vh - 160px);
+        }
+        
+        .outline-panel {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+        
+        .details-panel {
+            flex: 4;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .outline-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 5px solid #3498db;
+        }
+        
+        .outline-item:hover {
+            background: #e3f2fd;
+            transform: translateX(5px);
+        }
+        
+        .outline-item.active {
+            background: #e3f2fd;
+            border-left: 5px solid #2980b9;
+            font-weight: bold;
+        }
+        
+        .outline-item h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .details-content {
+            flex: 1;
+        }
+        
+        .details-header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .details-header h2 {
+            color: #2c3e50;
+            font-size: 2rem;
+        }
+        
+        .details-body {
+            line-height: 1.6;
+        }
+        
+        .diagram-container {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .info-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .info-card h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .risk-meter {
+            width: 100%;
+            height: 20px;
+            background: #ecf0f1;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .risk-level {
+            height: 100%;
+            border-radius: 10px;
+        }
+        
+        .high-risk {
+            background: #e74c3c;
+            width: 80%;
+        }
+        
+        .medium-risk {
+            background: #f39c12;
+            width: 60%;
+        }
+        
+        .low-risk {
+            background: #2ecc71;
+            width: 30%;
+        }
+        
+        .process-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .process-step {
+            text-align: center;
+            flex: 1;
+            padding: 15px;
+            background: #3498db;
+            color: white;
+            border-radius: 8px;
+            margin: 0 5px;
+            position: relative;
+        }
+        
+        .process-step:not(:last-child)::after {
+            content: "→";
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #3498db;
+            font-weight: bold;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .outline-panel, .details-panel {
+                width: 100%;
+            }
+            
+            .process-flow {
+                flex-direction: column;
+            }
+            
+            .process-step {
+                margin: 5px 0;
+                width: 100%;
+            }
+            
+            .process-step:not(:last-child)::after {
+                content: "↓";
+                right: 50%;
+                top: auto;
+                bottom: -25px;
+                transform: translateX(50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Audit & Risk Management Analysis</h1>
+        <p class="subtitle">Interactive Infographic with Detailed Insights</p>
+    </header>
+    
+    <div class="container">
+        <div class="outline-panel">
+            <div class="outline-item active" data-target="audit-issues">
+                <h3>Audit Component Issues</h3>
+                <p>Input collection problems and process gaps</p>
+            </div>
+            <div class="outline-item" data-target="risk-bias">
+                <h3>Risk of Bias & Ill 'Task'</h3>
+                <p>Systemic bias and tool management challenges</p>
+            </div>
+            <div class="outline-item" data-target="task-nomination">
+                <h3>Task Nomination & Collaboration</h3>
+                <p>Quick action and cross-community involvement</p>
+            </div>
+            <div class="outline-item" data-target="company-acquisition">
+                <h3>Company Acquisition & Tax</h3>
+                <p>Strategic considerations for business growth</p>
+            </div>
+            <div class="outline-item" data-target="excellence">
+                <h3>Operational Excellence</h3>
+                <p>Framework for continuous improvement</p>
+            </div>
+        </div>
+        
+        <div class="details-panel">
+            <div id="audit-issues" class="details-content">
+                <div class="details-header">
+                    <h2>Audit Component Issues</h2>
+                    <p>Input collection problems and process gaps in audit systems</p>
+                </div>
+                <div class="details-body">
+                    <p>The audit component faces several challenges in collecting and processing input data from various sources including relationships, surveys, and answers.</p>
+                    
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h4>Input Collection Problems</h4>
+                            <ul>
+                                <li>Issues with 'started' state giving answers</li>
+                                <li>Limited research utilization</li>
+                                <li>Restricted visibility into processes</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h4>Major Pitfalls</h4>
+                            <ul>
+                                <li>Collaboration gaps in internal training</li>
+                                <li>Lack of policies and procedures</li>
+                                <li>No formal process setup framework</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-container">
+                        <svg width="100%" height="200" viewBox="0 0 800 200">
+                            <!-- Process Flow Diagram -->
+                            <rect x="50" y="80" width="120" height="40" rx="5" fill="#3498db" opacity="0.8" />
+                            <text x="110" y="105" text-anchor="middle" fill="white" font-weight="bold">Input</text>
+                            
+                            <rect x="200" y="80" width="120" height="40" rx="5" fill="#e74c3c" opacity="0.8" />
+                            <text x="260" y="105" text-anchor="middle" fill="white" font-weight="bold">Audit</text>
+                            
+                            <rect x="350" y="80" width="120" height="40" rx="5" fill="#f39c12" opacity="0.8" />
+                            <text x="410" y="105" text-anchor="middle" fill="white" font-weight="bold">Processing</text>
+                            
+                            <rect x="500" y="80" width="120" height="40" rx="5" fill="#2ecc71" opacity="0.8" />
+                            <text x="560" y="105" text-anchor="middle" fill="white" font-weight="bold">Output</text>
+                            
+                            <!-- Connection lines -->
+                            <line x1="170" y1="100" x2="200" y2="100" stroke="#7f8c8d" stroke-width="2" />
+                            <line x1="320" y1="100" x2="350" y2="100" stroke="#7f8c8d" stroke-width="2" />
+                            <line x1="470" y1="100" x2="500" y2="100" stroke="#7f8c8d" stroke-width="2" />
+                            
+                            <!-- Problem indicators -->
+                            <circle cx="260" cy="50" r="15" fill="#e74c3c" />
+                            <text x="260" y="55" text-anchor="middle" fill="white" font-size="12">!</text>
+                            <circle cx="410" cy="50" r="15" fill="#e74c3c" />
+                            <text x="410" y="55" text-anchor="middle" fill="white" font-size="12">!</text>
+                        </svg>
+                    </div>
+                    
+                    <h3>Risk Assessment</h3>
+                    <div class="risk-meter">
+                        <div class="risk-level high-risk"></div>
+                    </div>
+                    <p>High risk due to process gaps and lack of formal procedures.</p>
+                </div>
+            </div>
+            
+            <div id="risk-bias" class="details-content hidden">
+                <div class="details-header">
+                    <h2>Risk of Bias & Ill 'Task'</h2>
+                    <p>Systemic bias and tool management challenges</p>
+                </div>
+                <div class="details-body">
+                    <p>The system faces risks of bias combined with ill-defined tasks, creating potential for skewed outcomes and inefficient processes.</p>
+                    
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h4>Bias Sources</h4>
+                            <ul>
+                                <li>Historical data patterns</li>
+                                <li>Tool selection bias</li>
+                                <li>Training data limitations</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h4>Management Actions</h4>
+                            <ul>
+                                <li>Review prior deals for patterns</li>
+                                <li>Evaluate and select proper tools</li>
+                                <li>Implement comprehensive training</li>
+                                <li>Establish knowledge management</li>
+                                <li>Share best practices</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="diagram-container">
+                        <svg width="100%" height="250" viewBox="0 0 800 250">
+                            <!-- Bias Sources Diagram -->
+                            <circle cx="400" cy="125" r="80" fill="#3498db" opacity="0.7" />
+                            <text x="400" y="130" text-anchor="middle" fill="white" font-weight="bold">Bias Risk</text>
+                            
+                            <circle cx="300" cy="70" r="40" fill="#e74c3c" opacity="0.7" />
+                            <text x="300" y="75" text-anchor="middle" fill="white" font-size="12">Data</text>
+                            
+                            <circle cx="500" cy="70" r="40" fill="#f39c12" opacity="0.7" />
+                            <text x="500" y="75" text-anchor="middle" fill="white" font-size="12">Tools</text>
+                            
+                            <circle cx="300" cy="180" r="40" fill="#2ecc71" opacity="0.7" />
+                            <text x="300" y="185" text-anchor="middle" fill="white" font-size="12">Training</text>
+                            
+                            <circle cx="500" cy="180" r="40" fill="#9b59b6" opacity="0.7" />
+                            <text x="500" y="185" text-anchor="middle" fill="white" font-size="12">Process</text>
+                            
+                            <!-- Connection lines -->
+                            <line x1="360" y1="95" x2="430" y2="115" stroke="#7f8c8d" stroke-width="2" />
+                            <line x1="470" y1="95" x2="430" y2="115" stroke="#7f8c8d" stroke-width="2" />
+                            <line x1="360" y1="155" x2="430" y2="135" stroke="#7f8c8d" stroke-width="2" />
+                            <line x1="470" y1="155" x2="430" y2="135" stroke="#7f8c8d" stroke-width="2" />
+                        </svg>
+                    </div>
+                    
+                    <h3>Risk Assessment</h3>
+                    <div class="risk-meter">
+                        <div class="risk-level medium-risk"></div>
+                    </div>
+                    <p>Medium risk with potential for significant impact if not properly managed.</p>
+                </div>
+            </div>
+            
+            <div id="task-nomination" class="details-content hidden">
+                <div class="details-header">
+                    <h2>Task Nomination & Collaboration</h2>
+                    <p>Quick action and cross-community involvement</p>
+                </div>
+                <div class="details-body">
+                    <p>Effective task nomination requires quick action with involvement from diverse communities to ensure comprehensive perspectives.</p>
+                    
+                    <div class="process-flow">
+                        <div class="process-step">
+                            <h4>Identify</h4>
+                            <p>Task Requirements</p>
+                        </div>
+                        <div class="process-step">
+                            <h4>Nominate</h4>
+                            <p>Cross-community Members</p>
+                        </div>
+                        <div class="process-step">
+                            <h4>Execute</h4>
+                            <p>Quick Action Plan</p>
+                        </div>
+                        <div class="process-step">
+                            <h4>Review</h4>
+                            <p>Outcomes & Learnings</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h4>Task Characteristics</h4>
+                            <ul>
+                                <li>Various in scope and complexity</li>
+                                <li>Short-term focus</li>
+                                <li>Obvious outcomes expected</li>
+                                <li>Quick execution required</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h4>Collaboration Benefits</h4>
+                            <ul>
+                                <li>Diverse perspectives</li>
+                                <li>Reduced blind spots</li>
+                                <li>Enhanced innovation</li>
+                                <li>Broader acceptance</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h3>Risk Assessment</h3>
+                    <div class="risk-meter">
+                        <div class="risk-level low-risk"></div>
+                    </div>
+                    <p>Low risk with high potential for positive outcomes through proper collaboration.</p>
+                </div>
+            </div>
+            
+            <div id="company-acquisition" class="details-content hidden">
+                <div class="details-header">
+                    <h2>Company Acquisition & Tax</h2>
+                    <p>Strategic considerations for business growth</p>
+                </div>
+                <div class="details-body">
+                    <p>Strategic acquisitions require careful consideration of tax implications and integration challenges to ensure successful outcomes.</p>
+                    
+                    <div class="diagram-container">
+                        <svg width="100%" height="200" viewBox="0 0 800 200">
+                            <!-- Acquisition Strategy Diagram -->
+                            <rect x="100" y="50" width="200" height="100" rx="10" fill="#3498db" opacity="0.7" />
+                            <text x="200" y="110" text-anchor="middle" fill="white" font-weight="bold">Acquisition Strategy</text>
+                            
+                            <rect x="400" y="50" width="200" height="100" rx="10" fill="#2ecc71" opacity="0.7" />
+                            <text x="500" y="110" text-anchor="middle" fill="white" font-weight="bold">Tax Optimization</text>
+                            
+                            <line x1="300" y1="100" x2="400" y2="100" stroke="#7f8c8d" stroke-width="3" />
+                            <polygon points="390,95 400,100 390,105" fill="#7f8c8d" />
+                            
+                            <text x="350" y="90" text-anchor="middle" fill="#2c3e50" font-size="14">Impact</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h4>Acquisition Considerations</h4>
+                            <ul>
+                                <li>Strategic fit with current operations</li>
+                                <li>Financial viability and ROI</li>
+                                <li>Cultural integration challenges</li>
+                                <li>Operational synergies</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h4>Tax Implications</h4>
+                            <ul>
+                                <li>Corporate structure optimization</li>
+                                <li>Cross-border tax considerations</li>
+                                <li>Asset vs stock purchase decisions</li>
+                                <li>Post-acquisition tax planning</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h3>Risk Assessment</h3>
+                    <div class="risk-meter">
+                        <div class="risk-level medium-risk"></div>
+                    </div>
+                    <p>Medium risk due to complexity of integration and regulatory considerations.</p>
+                </div>
+            </div>
+            
+            <div id="excellence" class="details-content hidden">
+                <div class="details-header">
+                    <h2>Operational Excellence</h2>
+                    <p>Framework for continuous improvement and quality</p>
+                </div>
+                <div class="details-body">
+                    <p>A systematic approach to achieving and maintaining high standards of performance through continuous improvement and quality management.</p>
+                    
+                    <div class="diagram-container">
+                        <svg width="100%" height="300" viewBox="0 0 800 300">
+                            <!-- Excellence Framework -->
+                            <circle cx="400" cy="150" r="120" fill="none" stroke="#3498db" stroke-width="3" />
+                            <text x="400" y="150" text-anchor="middle" fill="#2c3e50" font-weight="bold" font-size="24">Excellence</text>
+                            
+                            <circle cx="400" cy="150" r="80" fill="none" stroke="#2ecc71" stroke-width="2" stroke-dasharray="5,5" />
+                            
+                            <text x="320" y="80" text-anchor="middle" fill="#2c3e50" font-weight="bold">Quality</text>
+                            <text x="480" y="80" text-anchor="middle" fill="#2c3e50" font-weight="bold">Efficiency</text>
+                            <text x="480" y="220" text-anchor="middle" fill="#2c3e50" font-weight="bold">Innovation</text>
+                            <text x="320" y="220" text-anchor="middle" fill="#2c3e50" font-weight="bold">Collaboration</text>
+                            
+                            <line x1="370" y1="130" x2="310" y2="90" stroke="#7f8c8d" stroke-width="2" />
+                            <line x1="430" y1="130" x2="490" y2="90" stroke="#7f8c8d" stroke-width="2" />
+                            <line x1="430" y1="170" x2="490" y2="210" stroke="#7f8c8d" stroke-width="2" />
+                            <line x1="370" y1="170" x2="310" y2="210" stroke="#7f8c8d" stroke-width="2" />
+                        </svg>
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h4>Excellence Pillars</h4>
+                            <ul>
+                                <li>Process standardization</li>
+                                <li>Continuous improvement culture</li>
+                                <li>Performance measurement</li>
+                                <li>Stakeholder engagement</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h4>Implementation Framework</h4>
+                            <ul>
+                                <li>Establish baseline metrics</li>
+                                <li>Define improvement targets</li>
+                                <li>Implement monitoring systems</li>
+                                <li>Review and adjust regularly</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h3>Risk Assessment</h3>
+                    <div class="risk-meter">
+                        <div class="risk-level low-risk"></div>
+                    </div>
+                    <p>Low risk with high potential for positive organizational impact.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Interactive Infographic &copy; 2023 | Audit & Risk Management Analysis</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const outlineItems = document.querySelectorAll('.outline-item');
+            const detailSections = document.querySelectorAll('.details-content');
+            
+            // Function to show the selected detail section
+            function showDetailSection(targetId) {
+                // Hide all detail sections
+                detailSections.forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // Show the target detail section
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                }
+                
+                // Update active state of outline items
+                outlineItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('data-target') === targetId) {
+                        item.classList.add('active');
+                    }
+                });
+            }
+            
+            // Add click event listeners to outline items
+            outlineItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    showDetailSection(targetId);
+                });
+            });
+            
+            // Initialize with the first section active
+            showDetailSection('audit-issues');
+        });
+    </script>
+</body>
+</html>
